@@ -26,5 +26,5 @@
    ```
 2. 検証ライブライ(Yup)連携
    ```
-   npm install @hook-form/resolvers yup
+   npm install @hookform/resolvers yup
    ```

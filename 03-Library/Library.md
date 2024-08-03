@@ -28,3 +28,20 @@
    ```
    npm install @hookform/resolvers yup
    ```
+
+## Styled JSX
+1. インストール
+   ```
+   npm install styled-jsx
+   ```
+2. 設定ファイルをEject
+   ```
+   npm run eject
+   ```
+3. package.jsonの編集
+   以下をbable配下の要素に追加する。
+   ```
+       "plugins": [
+      "styled-jsx/babel"
+    ]
+   ```

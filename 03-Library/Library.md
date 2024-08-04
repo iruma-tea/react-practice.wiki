@@ -57,3 +57,9 @@
    ```
    npm install @emotion/react @emotion/styled
    ```
+
+## react-error-boundary
+1. インストール
+   ```
+   npm install react-error-boundary
+   ```

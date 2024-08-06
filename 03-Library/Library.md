@@ -69,3 +69,13 @@
    ```
    npm install @mui/material @mui/icons-material @emotion/react @emotion/styled
    ```
+
+## Storybookのインストール
+1. インストール
+   ```
+   npx storybook@latest init
+   ```
+2. 起動コマンド
+   ```
+   npm run storybook
+   ```

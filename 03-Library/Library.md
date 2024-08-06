@@ -85,3 +85,9 @@
    ```
    npm install @storybook/jest
    ```
+
+## React Query
+1. インストール
+   ```
+   npm install react-query
+   ```

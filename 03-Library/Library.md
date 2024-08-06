@@ -79,3 +79,9 @@
    ```
    npm run storybook
    ```
+
+## Interactionsインストール
+1. インストール
+   ```
+   npm install @storybook/jest
+   ```

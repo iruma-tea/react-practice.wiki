@@ -91,3 +91,9 @@
    ```
    npm install react-query
    ```
+
+## Recoil
+1. インストール
+   ```
+   npm install recoil
+   ```

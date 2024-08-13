@@ -115,3 +115,13 @@
    ```
    npm install msw
    ```
+
+## Cypress
+1. インストール
+   ```
+   npm install cypress --save-dev
+   ```
+2. cypressコマンド
+   ```
+   npx cypress open
+   ```

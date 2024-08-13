@@ -125,3 +125,16 @@
    ```
    npx cypress open
    ```
+
+## Prisma
+1. インストール
+   ```
+   npm install prisma --save-dev
+   ```
+2. SQLiteを使用する場合 
+   ```
+   npx prisma init --datasource-provider sqlite
+   ```
+3. DBの作成/確認
+   1. npx prisma db push
+   2. npx prisma studio

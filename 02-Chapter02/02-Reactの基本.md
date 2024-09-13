@@ -13,7 +13,8 @@ Create React Appによるアプリの作成～実行の手順
 #### ◇ manifest.jsonについて
 /publicフォルダー配下にある**manifest.json**は、Webページをネイティブアプリとして利用する際に、    
 スマホのホーム画面などに表示するアイコンやタイトル、起動時の見た目などを指定するための設定ファイルである。     
-詳細は以下のページを合わせて参照してみるとよいでしょう。    
+詳細は以下のページを合わせて参照してみるとよいでしょう。
+
 [ウェブアプリマニュフェスト](https://developer.mozilla.org/ja/docs/Web/Manifest)
 
 ### 2.1.2 補足：Npm Scripts
@@ -34,8 +35,17 @@ npm startコマンドの実体は、package.jsonで定義されたショート�
   },
 ]
 ```
-Create React Appでは以下のようなコマンドが用意されている。
-![npmコマンド](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/create_react_app_npm_cmd.png)
+Create React Appでは以下のようなコマンドが用意されている。    
+![npmコマンド](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/create_react_app_npm_cmd.png)   
+
+
+#### ◇ npm run build コマンド
+アプリをビルドし本番環境にデプロイ(配置)するためのファイル一式を作成するのが、npm run buildコマンドの役割です。    
+コマンドを実行すると./buildフォルダーにビルド済みのファイルが生成されるので、その配下のファイルを丸ごと公開フォルダー    
+(Apache HTTPサーバーであれば/htdocsフォルダー)に配置すれば、アプリを実行できる。    
+
+#### ◇ npm run eject コマンド
+
 
 
 ## 2.2 サンプルアプリの内容を確認する

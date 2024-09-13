@@ -260,8 +260,88 @@ XML/XHTMLに馴染んだ人であれば、お馴染みの記法です。子要�
 〇  const tag = <img src="{image}" />
 ```
 
+#### ◇ 名前の異なる属性がある
+JSXはあくまでもJavaScriptの拡張構文です。よって、JavaScriptの予約語であるfor/classなどは利用できない。     
+変わりに、htmlFor/classNameを使用する。また、HTMLでtabindexなどの複数の単語で構成される属性は、     
+JSXでは、tabIndexのようにキャメルケース(camelCase)で表す。
+
+```JavaScript
+const input = (
+  <div className="field">
+    <label htmlFor="title">書名</label>
+    <input id="title" tabIndex="2" />
+  </div>
+);
+```
+
+Reactで利用できる属性については、以下にまとめる。標準的な属性はほぼ完全にサポートされていることが、     
+見て取れるでしょう。
+
+![属性1](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/attributes_1.png)    
+![属性2](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/attributes_2.png)    
+
+その値、value, checked/selected, styleなどの利用にあたってJSXの固有のルールを持つものもある。     
+
+#### ◇ JSXのコメント構文は3種類
+JSXで利用できるコメントは、「//」「/* ～ */」「{/* */}」の3種類です。
+
+```JavaScript
+const tag = (
+  // コメントです。(JSX式内でないのでOK)
+  <ul>
+    {/* コメントです。 */}
+    <li // タグ内はOK
+    >React</li>
+    <li /*　
+    これも大丈夫
+    */>Vue.js</li>
+    // 子要素での「//」「/*～*/」はダメ
+    <li>Angular</li>
+  </ul>
+);
+```
+
+#### (Note)　コンバーターの活用
+JSXの文法は難しいものではないが、それでも既存のマークアップをJSX化するのは面倒ですし、    
+なにより間違いの元です。対象となるマークアップが大量にあるときは、以下のようなコンバーターのお世話になるのも手です。    
+左のペインにHTMLを入力することで、リアルタイムに変換済みのJSXが表示される。
+
+- [Transform](https://transform.tools/html-to-jsx)
+
 ### 2.3.2 JSXにJavaScript式を埋め込む - {...} 構文
-TBD
+JSX式には、{...}の形式で任意のJavaScript式を埋め込むことも可能です。
+
+```JavaScript
+const name = "鈴木";
+root.render = (
+  <p>こんにちは、{name}です！</p>
+);
+```
+
+任意の、ということは、例えば演算子、関数/メソッド呼び出しを伴う式も可能。    
+ただし、テンプレートとしての見た目は悪化するので、複雑な式を{...}で埋め込むのは極力避けるべきです。    
+(ユーザー定義関数、または、別コンポーネントとして切り出してください。)
+
+#### ◇ {...}構文では式はエスケープ処理される     
+テンプレートでの文字列埋め込みは、初歩的な脆弱性の一因となる可能性があります。    
+例えば、ユーザーが入力した文字列をそのまま表示するようなアプリがあったとします。そのアプリに対して、     
+ユーザーがスクリプトを混入させたら、アプリ上では任意のコードを実行できることになってしまう。    
+
+![XSS](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/XSS.png)    
+
+これは、クロスサイトスクリプティング(XSS)と呼ばれる脆弱性の、ごく簡単な例です。     
+しかし、React(JSX)では式によるテキストの埋め込みにも、セキュリティ的な配慮がなされている。     
+
+```JavaScript
+// JSX式ではなく、ただの文字列リテラル
+const content = `<h3>WINGSプロジェクト</h3>
+<img src="https://wings.msn.to/image/wings.jpg" />`;
+root.render = (
+  <p>{content}</p>
+);
+```
+
+![エスケープ](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/escape.png)
 
 ### 2.3.3 {...}構文で属性値を設定する
 TBD

@@ -176,11 +176,47 @@ DOMの操作は一般的にオーバーヘッドの大きな処理ですが、�
 ぜひキーワードだけでも覚えておくと良いでしょう。
 
 ### 2.2.6 関数コンポーネントとクラスコンポーネント
+Reactでコンポーネントを定義する場合、大きく以下の2つのアプローチがある。    
+- 関数コンポーネント(Functional component): 関数として定義
+- クラスコンポーネント(Class component): class構文で定義
 
+◇ 関数コンポーネント    
 ![関数コンポーネント](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/app_function_component.png)    
+◇ クラスコンポーネント   
 ![クラスコンポーネント1](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/app_class_component_1.png)    
 ![クラスコンポーネント2](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/app_class_component_2.png)    
 
-#### ◇ 関数構文かクラス構文か
+クラスコンポーネントを定義するための条件は、以下の通りです。
+- ① React.Componentクラスを継承する
+- ② renderメソッドで出力(React要素)を返す。
 
-## 2.3 JSXの基
+#### ◇ 関数構文かクラス構文か
+現在はよりシンプルに記述できる関数構文を利用すべきです。    
+以前のReactでは、関数コンポーネントは以下のような機能を利用できませんでした。     
+- Stateの管理
+- ライフサイクルメソッドの定義
+
+React16.8で**フック(Hooks)**と呼ばれるしくみが追加されたことで、制約の大部分が解消された。    
+公式ドキュメントでも     
+[クラスは人間と機械の両方を混乱させる](https://ja.legacy.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-machines)
+とクラス構文のデメリットが列挙されており、React本家としても、リソースの主軸を関数構文に傾けている。    
+周辺のドキュメントを見渡しても、すでに関数構文が主流となっており、関数構文を利用したほうが情報も得やすいはずです。    
+
+
+## 2.3 JSXの基本
+TBD
+
+### 2.3.1 JSXのルール
+TBD
+
+### 2.3.2 JSXにJavaScript式を埋め込む - {...} 構文
+TBD
+
+### 2.3.3 {...}構文で属性値を設定する
+TBD
+
+### 2.3.4 スタイルシートを設定する - style属性
+TBD
+
+### 2.3.5 JSX式の実体を理解する
+TBD

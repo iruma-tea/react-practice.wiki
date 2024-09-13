@@ -177,9 +177,9 @@ DOMの操作は一般的にオーバーヘッドの大きな処理ですが、�
 
 ### 2.2.6 関数コンポーネントとクラスコンポーネント
 
-![関数コンポーネント](https://github.com/iruma-tea/react-practice/wiki/02-Chapter02/app_function_component.png)    
-![クラスコンポーネント1](https://github.com/iruma-tea/react-practice/wiki/02-Chapter02/app_class_component_1.png)    
-![クラスコンポーネント2](https://github.com/iruma-tea/react-practice/wiki/02-Chapter02/app_class_component_2.png)    
+![関数コンポーネント](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/app_function_component.png)    
+![クラスコンポーネント1](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/app_class_component_1.png)    
+![クラスコンポーネント2](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/app_class_component_2.png)    
 
 #### ◇ 関数構文かクラス構文か
 

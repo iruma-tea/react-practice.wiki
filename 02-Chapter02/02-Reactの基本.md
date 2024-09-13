@@ -63,6 +63,41 @@ npm run ejectコマンドは、Create React Appを構成するwebpack/Babelの�
 index.htmlは、ブラウザーからアクセスする際の基点となるファイルです。    
 /publicフォルダーに配置される。   
 
-![index.html(抜粋)](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/index.html.png)
+![index.html(抜粋)](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/index.html.png)    
 
-## 2.3 JSXの基本
+ここで注目する点は①のみ。   
+①はあとで、Reactアプリ(コンポーネント)の実行結果を反映するための領域です。「id="root"」となっていることだけ覚えておくこと。     
+一般的には、Reactアプリはこの要素を基点にとして開始されるので、**ルート要素**と呼ばれることもあります。    
+そのほか、**特にライブラリをインポートするための\<script\>要素は存在しない点に注目。**   
+\<script\>要素はバンドルによって生成された.jsファイルの名前に基づいて、webpackが後から.htmlファイルに反映してくれるからです。
+
+### 2.2.2 アプリを起動するためのエントリーポイント - index.js
+index.jsはReactアプリを実行する際に最初に呼び出されるファイル(エントリーポイント)です。    
+/srcフォルダーの直下に配置されている。
+
+![index.jsの前半](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/index.js_1.png)
+![index.jsの後半](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/index.js_2.png)
+
+①～③までは、アプリを動作するためのライブラリをインポートしている。    
+①がReact本体を意味するライブラリ、②はアプリ固有のコードです。import命令は.jsファイルだけではなく、.cssファイルまでインポートされる点に注目。
+③、⑤はパフォーマンス監視を有効にするコードです。既定ではなにもしませんが、⑤を以下のように書き換えると、     
+開発者ツールのコンソールにパフォーマンス監視の情報をロギングできるようになる。    
+```JavaScript
+reportWebVitals(console.log);
+```
+そして、④がアプリの本体です。createRootメソッドでReactアプリを埋め込むべきルート要素を特定する。    
+
+```JavaScript
+[構文] createRootメソッド
+createRoot(container [,options])
+
+container: Reactアプリの埋め込み先(要素オブジェクト)
+options: 動作オプション
+```
+
+Reactルートを取得できたら、そのrenderメソッドでコンポーネントを実行&ページに反映させる。    
+この例であれば、     
+
+**\<React.StrictMode\>(正しくは、その配下の\<App\>)コンポーネントを実行し、その結果を「id="root"」である要素に描画しなさい。**
+
+## 2.3 JSXの基

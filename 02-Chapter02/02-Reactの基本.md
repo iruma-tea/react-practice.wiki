@@ -277,8 +277,8 @@ const input = (
 Reactで利用できる属性については、以下にまとめる。標準的な属性はほぼ完全にサポートされていることが、     
 見て取れるでしょう。
 
-![属性1](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/attributes_1.png)    
-![属性2](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/attributes_2.png)    
+![属性1](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/attributes_1.png) 
+![属性2](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/attributes_2.png)
 
 その値、value, checked/selected, styleなどの利用にあたってJSXの固有のルールを持つものもある。     
 

@@ -45,9 +45,24 @@ Create React Appでは以下のようなコマンドが用意されている。
 (Apache HTTPサーバーであれば/htdocsフォルダー)に配置すれば、アプリを実行できる。    
 
 #### ◇ npm run eject コマンド
-
-
+npm run ejectコマンドは、Create React Appを構成するwebpack/Babelの設定をカスタマイズするためのコマンドです。     
+/config,/scriptsフォルダーに標準の設定ファイルを出力するので、これを編集する。     
+一般的には、標準の設定で事足りるので、あまり利用する機会はない上級者向けのコマンドです。     
 
 ## 2.2 サンプルアプリの内容を確認する
+アプリを構成するコアとなるファイルを読み解いてみます。    
+その過程で、Reactの基本的な構文を学ぶ。    
+
+![サンプルアプリの起動](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/sample_react_app.png)
+
+複数のファイルが絡み合っているので難しいそうに見えるが、ほとんどファイルは定型的な記述ですむので、    
+コンポーネントに相当するコード(図ではApp.js) + α程度です。     
+ここで注目すべきは、index.html → index.js → App.jsのラインです。
+
+### 2.2.1 メインページの準備 - index.html
+index.htmlは、ブラウザーからアクセスする際の基点となるファイルです。    
+/publicフォルダーに配置される。   
+
+![index.html(抜粋)](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/index.html.png)
 
 ## 2.3 JSXの基本

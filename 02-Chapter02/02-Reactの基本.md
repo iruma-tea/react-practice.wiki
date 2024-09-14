@@ -488,12 +488,12 @@ const props = {
 
 #### ② 数値の単位はpxが規定
 Reactでは、数値を受け取るプロパティに対して、暗黙的に単位「px」を付与します。    
-なお、「px」で補完される対象は限定されています。具体的には以下の数値プロパティは補完の**対象外**です。
+なお、「px」で補完される対象は限定されています。具体的には以下の数値プロパティは補完の**対象外**です。   
 
-![単位補完の対象とならないスタイルプロパティ](https://github.com/iruma-tea/react-practice/wiki/02-Chapter02/properties_not_included_ in_completion.png)
+![単位補完の対象とならないスタイルプロパティ](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/properties_not_included_ in_completion.png)
 
 #### 注意：スタイルの指定はclassName属性が基本
-
+ただし、スタイルの指定をするのにstyle属性を持ちるのは望ましくない。というのも、JavaScriptのコード(テンプレート)の中にスタイル情報が混在していますからです。スタイルを修正する 
 
 ### 2.3.5 JSX式の実体を理解する
 TBD

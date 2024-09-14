@@ -370,14 +370,130 @@ root.render(
 どうしても{...}で実体参照に相当する文字を表したい場合は、以下のような方法がある。
 
 ```JavaScript
+<div>{`Tom \u0026 Jerry`}</div>
+<div>{`Tom ${String.fromCodePoint(38) Jerry}`}</div>
+<div dangerouslySetInnerHTML={{__html: 'Tom &amp; Jerry'}}></div>
+```
 
+#### 注意：ブール値、undefined/nullは無視される
+{...}構文でのtrue/false、undefined/null値はすべて無視される(=出力されない)点に注意してください。     
+例えば、以下の例では、①を除いてなにも表示されない。
+
+```JavaScript
+root.render(
+  <ul>
+    <li>{true}</li>
+    <li>{false}</li>
+    <li>{undefined}</li>
+    <li>{null}</li>
+    <li>{0}</li> --- ①
+  </ul>
+);
+
+// 非表示の型を表示するならば、以下のようにString関数で文字列化してください。
+<li>{String(true)}</li>
 ```
 
 ### 2.3.3 {...}構文で属性値を設定する
-TBD
+{...}構文は、属性値に対しても指定できる。例えば以下の通りです。
+
+```JavaScript
+const dest = 'https://ja.react.dev';
+
+root.render(
+  <a href={dest}>React本家サイト</a>
+);
+```
+記述そのものはすごくシンプルですが、注意すべき点もあります。    
+
+#### (1) 属性値はクォートで括らない
+```JavaScript
+<a href="{dest}">React本家サイト</a>
+↓ 結果
+<a href="{dest}">React本家サイト</a>
+
+<a href="{dest}/docs">React本家サイト</a>
+↓ 結果
+<a href="{dest}/docs">React本家サイト</a>
+
+root.render(
+  <a href="{dest + '/docs'}">React本家サイト</a>
+);
+```
+
+#### (2) 複数の属性をまとめて設定する
+あらかじめ「属性名：値,....」形式のオブジェクトが用意されている場合、これを個々の属性に割り当てるのは面倒。    
+
+```JavaScript
+// あまりよくない例
+const attrs = {
+  href: 'https://wings.msn.to/',
+  download: false,
+  target: '_brank',
+  rel: 'help'
+};
+
+root.render(
+  <a href={attrs.href} donwload={attrs.download} target={attrs.target} rel={attrs.rel}>サポートサイトへ</a>
+);
+
+// 上記のような状況では、スプレッド構文を用いることで、オブジェクトを個々の属性に展開できます。
+root.render(
+  <a {...attrs}>サポートサイトへ</a>
+);
+```
+
+#### (3) 属性値の規定値はtrue
+属性値の値部分が省略された場合、その値はtrueとみなされる。    
+以下のコードはいずれも、等価です。    
+
+```JavaScript
+<a href="index.html" download>トップへ</a>
+<a href="index.html" download={true}>トップへ</a>
+```
 
 ### 2.3.4 スタイルシートを設定する - style属性
-TBD
+{...}構文では式の値は文字列として渡すのが一般的ですが、style属性だけは例外です。    
+例えば以下のような文字列での指定は不可です。    
+
+```JavaScript
+const props = 'color: White; background-color: Blue; padding: 3px';
+
+root.render(
+  <p style={props}>WINGSプロジェクト</p>
+);
+```
+代わりに、「プロパティ名: 値, ...」のオブジェクト形式で指定する。    
+```JavaScript
+const props = {
+  color: 'white',
+  backgroundColor: 'Blue',
+  padding: 3
+};
+```
+オブジェクトリテラルとする際に、留意すべき点は以下の通りです。   
+
+#### ① 名前はキャメルケース(camelCase)
+オブジェクトリテラルでは、ハイフン形式の名前はキャメルケース(camelCase)記法とします。    
+(ここではbackground-colorをbackgroundColorとしています。)　あるいはハイフン形式のままとしたいならば、     
+以下のように名前をクォートで括っても構いません。
+
+```JavaScript
+const props = {
+  color: 'white',
+  'background-color': 'Blue',
+  padding: 3
+};
+```
+
+#### ② 数値の単位はpxが規定
+Reactでは、数値を受け取るプロパティに対して、暗黙的に単位「px」を付与します。    
+なお、「px」で補完される対象は限定されています。具体的には以下の数値プロパティは補完の**対象外**です。
+
+![単位補完の対象とならないスタイルプロパティ](https://github.com/iruma-tea/react-practice/wiki/02-Chapter02/properties_not_included_ in_completion.png)
+
+#### 注意：スタイルの指定はclassName属性が基本
+
 
 ### 2.3.5 JSX式の実体を理解する
 TBD

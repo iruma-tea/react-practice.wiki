@@ -493,7 +493,43 @@ Reactでは、数値を受け取るプロパティに対して、暗黙的に単
 ![単位補完の対象とならないスタイルプロパティ](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/properties_not_included_ in_completion.png)
 
 #### 注意：スタイルの指定はclassName属性が基本
-ただし、スタイルの指定をするのにstyle属性を持ちるのは望ましくない。というのも、JavaScriptのコード(テンプレート)の中にスタイル情報が混在していますからです。スタイルを修正する 
+スタイルを指定するためにstyle属性を用いるのは望ましくありません。    
+JavaScriptのコード(テンプレート)の中にスタイル情報が混在してしまうからです。    
+スタイルを修正するために、スタイルとコードを双方を見なければならないのは、望ましい状態ではありません。    
+
+![style属性の問題点](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/style_problem.png)
+
+style属性はあくまで手軽なスタイル操作の手段と割り切り、一般的には以下のコードのようにclassName属性を利用してください。    
+
+```JavaScript
+// index.js
+
+import './chap02/class.css';
+...中略...
+
+root.redner(
+  <p className="hoge">WINGSプロジェクト</p>
+);
+```
+```CSS
+/* class.css */
+hoge {
+  color: white;
+  background-color: Blue;
+  padding: 3px;
+}
+```
 
 ### 2.3.5 JSX式の実体を理解する
-TBD
+JSXはJavaScriptの拡張構文です。実行に際しては、JavaScript本来のコード - React.createElementメソッドに変換される。
+
+```JavaScript
+[構文] createElementメソッド
+createElement(tag[,props[, ...children]])
+
+tag: タグ名
+props: 属性([名前:値,...]形式)
+children: 子要素群(可変長配列)
+```
+
+![createElementメソッド](https://github.com/iruma-tea/react-practice/wiki/assets/02-Chapter02/createElement.png)
